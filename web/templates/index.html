@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>AI Task Orchestrator</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <h1>AI-Based Task Orchestration</h1>
+
+    <form method="POST">
+        <label>Task Size (bytes):</label>
+        <input type="number" name="task_size" required>
+
+        <label>Priority:</label>
+        <input type="number" name="priority" required>
+
+        <label>Routing Mode:</label>
+        <select name="mode">
+            <option value="rule">Rule-Based</option>
+            <option value="ml">ML-Based</option>
+            <option value="random">Random</option>
+        </select>
+
+        <button type="submit">Route Task</button>
+    </form>
+
+    {% if result %}
+    <div class="result">
+        <h2>Result</h2>
+        <p><strong>Routing Mode:</strong> {{ result.mode }}</p>
+        <p><strong>Execution Node:</strong> {{ result.node }}</p>
+        <p><strong>Latency:</strong> {{ result.latency }} ms</p>
+    </div>
+    {% endif %}
+</body>
+</html>
